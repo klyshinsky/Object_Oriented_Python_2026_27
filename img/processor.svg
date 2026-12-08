@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 850" font-family="'Segoe UI', 'Helvetica Neue', sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="120%">
+      <feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.13"/>
+    </filter>
+    <filter id="shadow-lg" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="5" dy="8" stdDeviation="7" flood-color="#000" flood-opacity="0.10"/>
+    </filter>
+    <linearGradient id="gradCPU" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF4FC"/>
+      <stop offset="100%" stop-color="#C5E1F5"/>
+    </linearGradient>
+    <linearGradient id="gradReg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCF0"/>
+      <stop offset="100%" stop-color="#FFE9A0"/>
+    </linearGradient>
+    <linearGradient id="gradALU" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6FAFA"/>
+      <stop offset="100%" stop-color="#A5E8E8"/>
+    </linearGradient>
+    <linearGradient id="gradCache" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5EEFB"/>
+      <stop offset="100%" stop-color="#DDB8EC"/>
+    </linearGradient>
+    <linearGradient id="gradMem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E9F8EC"/>
+      <stop offset="100%" stop-color="#A6D9AD"/>
+    </linearGradient>
+    <linearGradient id="gradCtl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF0F0"/>
+      <stop offset="100%" stop-color="#F5C4C4"/>
+    </linearGradient>
+    <linearGradient id="gradBus" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D0D8E8"/>
+      <stop offset="100%" stop-color="#B8C4D8"/>
+    </linearGradient>
+    <marker id="arrR" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#B55050"/>
+    </marker>
+    <marker id="arrP" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#7D3C98"/>
+    </marker>
+    <marker id="arrB" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#5A7088"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4CAF50"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="850" rx="18" fill="#F7FAFE"/>
+
+  <!-- Title -->
+  <text x="550" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#2C3E50">Архитектура центрального процессора</text>
+
+  <!-- CPU boundary -->
+  <rect x="60" y="60" width="980" height="480" rx="16" fill="url(#gradCPU)" stroke="#7FB8DC" stroke-width="2" filter="url(#shadow-lg)"/>
+  <text x="90" y="92" font-size="14" font-weight="600" fill="#1B4F72">CPU</text>
+
+  <!-- ===== CONTROL UNIT ===== -->
+  <rect x="90" y="110" width="180" height="170" rx="10" fill="url(#gradCtl)" stroke="#E08B8B" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M90,120 L90,110 Q90,100 100,100 L260,100 Q270,100 270,110 L270,120" fill="#F8DCDC" stroke="none" opacity="0.5"/>
+  <text x="180" y="135" text-anchor="middle" font-size="13" font-weight="600" fill="#8B3A3A">Управляющее</text>
+  <text x="180" y="153" text-anchor="middle" font-size="13" font-weight="600" fill="#8B3A3A">устройство</text>
+  <rect x="105" y="170" width="150" height="40" rx="6" fill="#FFF8F8" stroke="#E08B8B" stroke-width="0.8"/>
+  <text x="180" y="194" text-anchor="middle" font-size="11" fill="#6D3333">Декодер команд</text>
+  <rect x="105" y="220" width="150" height="40" rx="6" fill="#FFF8F8" stroke="#E08B8B" stroke-width="0.8"/>
+  <text x="180" y="244" text-anchor="middle" font-size="11" fill="#6D3333">Генератор</text>
+  <text x="180" y="257" text-anchor="middle" font-size="11" fill="#6D3333">упр. сигналов</text>
+
+  <!-- ===== REGISTERS ===== -->
+  <rect x="310" y="110" width="260" height="170" rx="10" fill="url(#gradReg)" stroke="#D4A017" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M310,120 L310,110 Q310,100 320,100 L560,100 Q570,100 570,110 L570,120" fill="#FFF5D0" stroke="none" opacity="0.5"/>
+  <text x="440" y="133" text-anchor="middle" font-size="14" font-weight="600" fill="#7D5A00">Регистровый файл</text>
+
+  <!-- GPR -->
+  <rect x="325" y="148" width="115" height="115" rx="7" fill="#FFFDF5" stroke="#E2C255" stroke-width="0.9"/>
+  <text x="382" y="167" text-anchor="middle" font-size="10" font-weight="600" fill="#6B5400">Общего назначения</text>
+  <text x="382" y="186" text-anchor="middle" font-size="10" fill="#8B7000">RAX / RBX / RSP</text>
+  <text x="382" y="202" text-anchor="middle" font-size="10" fill="#8B7000">RSI / RDI / RBP</text>
+  <text x="382" y="218" text-anchor="middle" font-size="10" fill="#8B7000">R8 – R15</text>
+  <text x="382" y="240" text-anchor="middle" font-size="9" fill="#A08000">16 × 64 бит</text>
+
+  <!-- Control regs -->
+  <rect x="455" y="148" width="100" height="115" rx="7" fill="#FFFDF5" stroke="#E2C255" stroke-width="0.9"/>
+  <text x="505" y="167" text-anchor="middle" font-size="10" font-weight="600" fill="#6B5400">Управляющие</text>
+  <text x="505" y="186" text-anchor="middle" font-size="10" fill="#8B7000">RIP</text>
+  <text x="505" y="202" text-anchor="middle" font-size="10" fill="#8B7000">RFLAGS</text>
+  <text x="505" y="218" text-anchor="middle" font-size="10" fill="#8B7000">CR0 / CR3</text>
+  <text x="505" y="234" text-anchor="middle" font-size="10" fill="#8B7000">MSR</text>
+
+  <!-- ===== ALU / EXECUTION ===== -->
+  <rect x="610" y="110" width="400" height="170" rx="10" fill="url(#gradALU)" stroke="#2D9C9C" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M610,120 L610,110 Q610,100 620,100 L1000,100 Q1010,100 1010,110 L1010,120" fill="#D4F5F5" stroke="none" opacity="0.5"/>
+  <text x="810" y="133" text-anchor="middle" font-size="14" font-weight="600" fill="#0D6B6B">Исполнительные блоки (АЛУ)</text>
+
+  <!-- Low-level -->
+  <rect x="625" y="150" width="185" height="112" rx="7" fill="#F0FDFD" stroke="#4DBDBD" stroke-width="0.9"/>
+  <text x="717" y="169" text-anchor="middle" font-size="11" font-weight="600" fill="#1A7070">Низкоуровневые</text>
+  <text x="717" y="188" text-anchor="middle" font-size="10" fill="#3D8B8B">• Сложение / Вычитание</text>
+  <text x="717" y="204" text-anchor="middle" font-size="10" fill="#3D8B8B">• AND, OR, XOR, NOT</text>
+  <text x="717" y="220" text-anchor="middle" font-size="10" fill="#3D8B8B">• Сдвиги (лог./арифм.)</text>
+  <text x="717" y="236" text-anchor="middle" font-size="10" fill="#3D8B8B">• Сравнение → Flags</text>
+  <text x="717" y="254" text-anchor="middle" font-size="9" fill="#5CAFAF" font-style="italic">1 такт</text>
+
+  <!-- High-level -->
+  <rect x="825" y="150" width="170" height="112" rx="7" fill="#F0FDFD" stroke="#4DBDBD" stroke-width="0.9"/>
+  <text x="910" y="169" text-anchor="middle" font-size="11" font-weight="600" fill="#1A7070">Высокоуровневые</text>
+  <text x="910" y="188" text-anchor="middle" font-size="10" fill="#3D8B8B">• MUL / DIV</text>
+  <text x="910" y="204" text-anchor="middle" font-size="10" fill="#3D8B8B">• FPU (x87)</text>
+  <text x="910" y="220" text-anchor="middle" font-size="10" fill="#3D8B8B">• SIMD (SSE/AVX)</text>
+  <text x="910" y="236" text-anchor="middle" font-size="10" fill="#3D8B8B">• Branch Predict</text>
+  <text x="910" y="254" text-anchor="middle" font-size="9" fill="#5CAFAF" font-style="italic">3–20 тактов</text>
+
+  <!-- ===== L1 CACHES ===== -->
+  <rect x="90" y="330" width="180" height="55" rx="8" fill="url(#gradCache)" stroke="#9B59B6" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="180" y="355" text-anchor="middle" font-size="12" font-weight="600" fill="#6C3483">L1-I Cache</text>
+  <text x="180" y="372" text-anchor="middle" font-size="10" fill="#8E44AD">32 КБ, ~1 такт</text>
+
+  <rect x="310" y="330" width="180" height="55" rx="8" fill="url(#gradCache)" stroke="#9B59B6" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="400" y="355" text-anchor="middle" font-size="12" font-weight="600" fill="#6C3483">L1-D Cache</text>
+  <text x="400" y="372" text-anchor="middle" font-size="10" fill="#8E44AD">32 КБ, ~4 такта</text>
+
+  <!-- ===== L2 CACHE ===== -->
+  <rect x="530" y="330" width="240" height="55" rx="8" fill="#EEF2F7" stroke="#8899AA" stroke-width="1" filter="url(#shadow)"/>
+  <text x="650" y="355" text-anchor="middle" font-size="12" font-weight="600" fill="#3A5068">L2 Cache</text>
+  <text x="650" y="372" text-anchor="middle" font-size="10" fill="#5A7088">256 КБ – 1 МБ, ~10 тактов</text>
+
+  <!-- ===== L3 CACHE ===== -->
+  <rect x="810" y="330" width="200" height="55" rx="8" fill="#EEF2F7" stroke="#8899AA" stroke-width="1" filter="url(#shadow)"/>
+  <text x="910" y="355" text-anchor="middle" font-size="12" font-weight="600" fill="#3A5068">L3 Cache (Shared)</text>
+  <text x="910" y="372" text-anchor="middle" font-size="10" fill="#5A7088">8–64 МБ, ~40 тактов</text>
+
+  <!-- ===== INTERNAL ARROWS ===== -->
+  <!-- CU → RegFile -->
+  <line x1="270" y1="195" x2="310" y2="195" stroke="#B55050" stroke-width="1.5" marker-end="url(#arrR)"/>
+  <!-- RegFile → ALU -->
+  <line x1="570" y1="195" x2="610" y2="195" stroke="#B55050" stroke-width="1.5" marker-end="url(#arrR)"/>
+  <!-- L1I → CU -->
+  <line x1="180" y1="330" x2="180" y2="280" stroke="#7D3C98" stroke-width="1.5" marker-end="url(#arrP)"/>
+  <!-- L1D → RegFile/ALU -->
+  <line x1="400" y1="330" x2="400" y2="280" stroke="#7D3C98" stroke-width="1.5" marker-end="url(#arrP)"/>
+  <!-- L1I → L2 -->
+  <line x1="270" y1="357" x2="530" y2="357" stroke="#7D3C98" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrP)"/>
+  <!-- L1D → L2 -->
+  <line x1="490" y1="357" x2="530" y2="357" stroke="#7D3C98" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrP)"/>
+  <!-- L2 → L3 -->
+  <line x1="770" y1="357" x2="810" y2="357" stroke="#5A7088" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrB)"/>
+
+  <!-- ===== BUSES ===== -->
+  <rect x="180" y="580" width="260" height="44" rx="6" fill="url(#gradBus)" stroke="#6B7B8D" stroke-width="1" filter="url(#shadow)"/>
+  <text x="310" y="606" text-anchor="middle" font-size="12" font-weight="600" fill="#2C3E50">Шина команд (Instruction Bus)</text>
+
+  <rect x="500" y="580" width="260" height="44" rx="6" fill="url(#gradBus)" stroke="#6B7B8D" stroke-width="1" filter="url(#shadow)"/>
+  <text x="630" y="606" text-anchor="middle" font-size="12" font-weight="600" fill="#2C3E50">Шина данных (Data Bus)</text>
+
+  <!-- CPU → Bus arrows -->
+  <line x1="290" y1="540" x2="290" y2="580" stroke="#5A7088" stroke-width="2" marker-end="url(#arrB)"/>
+  <line x1="630" y1="540" x2="630" y2="580" stroke="#5A7088" stroke-width="2" marker-end="url(#arrB)"/>
+
+  <!-- Bus specs -->
+  <text x="310" y="640" text-anchor="middle" font-size="9.5" fill="#6B7B8D">Адресная: 48–57 бит | Частота: 800 МГц – 2 ГГц</text>
+  <text x="630" y="640" text-anchor="middle" font-size="9.5" fill="#6B7B8D">Ширина: 64–512 бит | Пропускная: до 100 ГБ/с</text>
+
+  <!-- ===== MEMORY ===== -->
+  <rect x="180" y="690" width="580" height="80" rx="12" fill="url(#gradMem)" stroke="#4CAF50" stroke-width="1.5" filter="url(#shadow-lg)"/>
+  <path d="M180,700 L180,690 Q180,680 190,680 L750,680 Q760,680 760,690 L760,700" fill="#C8E6C9" stroke="none" opacity="0.6"/>
+  <text x="470" y="720" text-anchor="middle" font-size="15" font-weight="700" fill="#1B5E20">Оперативная память (DRAM)</text>
+  <text x="470" y="743" text-anchor="middle" font-size="11" fill="#2E7D32">DDR4-3200 / DDR5-4800 | Задержка: ~100 тактов</text>
+  <text x="470" y="760" text-anchor="middle" font-size="11" fill="#2E7D32">Контроллер памяти (IMC) ↔ Чипсет ↔ Слоты DIMM</text>
+
+  <!-- Bus → Memory arrows -->
+  <line x1="310" y1="624" x2="310" y2="690" stroke="#4CAF50" stroke-width="2" marker-end="url(#arrG)"/>
+  <line x1="630" y1="624" x2="630" y2="690" stroke="#4CAF50" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <!-- ===== L3 → Bus connection ===== -->
+  <path d="M910,385 L910,460 L730,460 L730,580" fill="none" stroke="#5A7088" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <line x1="730" y1="580" x2="730" y2="690" stroke="#5A7088" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrG)"/>
+
+  <!-- ===== MEMORY CONTROLLER LABEL ===== -->
+  <rect x="790" y="580" width="160" height="44" rx="6" fill="url(#gradBus)" stroke="#6B7B8D" stroke-width="1" filter="url(#shadow)"/>
+  <text x="870" y="600" text-anchor="middle" font-size="11" font-weight="600" fill="#2C3E50">Контроллер</text>
+  <text x="870" y="616" text-anchor="middle" font-size="11" font-weight="600" fill="#2C3E50">памяти (IMC)</text>
+
+  <!-- IMC → Memory -->
+  <line x1="870" y1="624" x2="870" y2="690" stroke="#4CAF50" stroke-width="1.5" marker-end="url(#arrG)"/>
+
+  <!-- ===== LEGEND ===== -->
+  <rect x="830" y="690" width="210" height="120" rx="8" fill="#FFFFFF" stroke="#D0D8E8" stroke-width="1" filter="url(#shadow)"/>
+  <text x="935" y="712" text-anchor="middle" font-size="11" font-weight="600" fill="#2C3E50">Условные обозначения</text>
+  <line x1="845" y1="725" x2="875" y2="725" stroke="#B55050" stroke-width="1.5"/>
+  <text x="882" y="729" font-size="9" fill="#555">Связь внутри CPU</text>
+  <line x1="845" y1="745" x2="875" y2="745" stroke="#7D3C98" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="882" y="749" font-size="9" fill="#555">Кэш-иерархия</text>
+  <line x1="845" y1="765" x2="875" y2="765" stroke="#5A7088" stroke-width="1.5"/>
+  <text x="882" y="769" font-size="9" fill="#555">Шина адресов / данных</text>
+  <line x1="845" y1="785" x2="875" y2="785" stroke="#4CAF50" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="882" y="789" font-size="9" fill="#555">Путь к DRAM</text>
+  <rect x="845" y="797" width="30" height="8" rx="2" fill="url(#gradCache)" stroke="#9B59B6" stroke-width="0.5"/>
+  <text x="882" y="805" font-size="9" fill="#555">Кэш-память</text>
+
+</svg>
